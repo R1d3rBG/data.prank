@@ -22,6 +22,7 @@ const foodOptions = ["Pizza", "Sushi", "Burgers", "Pasta", "Dessert", "Shkembe c
 
 const spring = { type: "spring", stiffness: 760, damping: 26, mass: 0.45 };
 const noButtonTransition = { type: "tween", duration: 0 };
+const assetPath = (path) => `${import.meta.env.BASE_URL}${path}`;
 
 function rectsOverlap(a, b) {
   return (
@@ -452,7 +453,7 @@ function App() {
                     <Heart className="size-14 fill-current" />
                   ) : (
                     <img
-                      src="/first-page-photo.jpg"
+                      src={assetPath("first-page-photo.jpg")}
                       alt="Smiling date invitation portrait"
                       onError={() => setPhotoFailed(true)}
                       className="size-full object-cover"
@@ -598,7 +599,7 @@ function App() {
                     <Sparkles className="size-12" />
                   ) : (
                     <img
-                      src="/last-page-photo.jpg"
+                      src={assetPath("last-page-photo.jpg")}
                       alt="Final date confirmation portrait"
                       onError={() => setLastPhotoFailed(true)}
                       className="size-full object-cover"
