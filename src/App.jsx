@@ -23,6 +23,7 @@ const foodOptions = ["Pizza", "Sushi", "Burgers", "Pasta", "Tacos", "Shkembe cho
 const spring = { type: "spring", stiffness: 760, damping: 26, mass: 0.45 };
 const noButtonTransition = { type: "tween", duration: 0 };
 const assetPath = (path) => `${import.meta.env.BASE_URL}${path}`;
+const encodeForm = (data) => new URLSearchParams(data).toString();
 
 function rectsOverlap(a, b) {
   return (
@@ -193,6 +194,7 @@ function App() {
   const yesButtonRef = useRef(null);
   const noButtonRef = useRef(null);
   const lastPointerRef = useRef(null);
+  const submittedResultRef = useRef(false);
   const [stepIndex, setStepIndex] = useState(0);
   const [noPosition, setNoPosition] = useState({ x: 0, y: 0 });
   const [noEscapes, setNoEscapes] = useState(0);
@@ -360,6 +362,26 @@ function App() {
     return () => window.clearInterval(timer);
   }, [keepNoAwayFromYes, step]);
 
+  useEffect(() => {
+    if (step !== "final" || submittedResultRef.current) return;
+
+    submittedResultRef.current = true;
+
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: encodeForm({
+        "form-name": "date-results",
+        date: choices.date,
+        time: choices.time,
+        food: choices.food,
+        submittedAt: new Date().toISOString()
+      })
+    }).catch(() => {
+      submittedResultRef.current = false;
+    });
+  }, [choices, step]);
+
   const handleButtonZoneMove = (event) => {
     const noButton = noButtonRef.current;
     if (!noButton) return;
@@ -392,6 +414,7 @@ function App() {
   const back = () => setStepIndex((current) => Math.max(current - 1, 0));
 
   const reset = () => {
+    submittedResultRef.current = false;
     setStepIndex(0);
     setNoPosition({ x: 0, y: 0 });
     setNoEscapes(0);
