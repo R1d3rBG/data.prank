@@ -18,7 +18,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 const steps = ["ask", "reaction", "when", "food", "final"];
 const dateOptions = ["Tonight", "Friday", "Saturday", "Sunday", "Surprise me"];
 const timeOptions = ["6:00 PM", "6:30 PM", "7:00 PM", "8:00 PM"];
-const foodOptions = ["Pizza", "Sushi", "Burgers", "Pasta", "Dessert", "Shkembe chorba"];
+const foodOptions = ["Pizza", "Sushi", "Burgers", "Pasta", "Tacos", "Shkembe chorba"];
 
 const spring = { type: "spring", stiffness: 760, damping: 26, mass: 0.45 };
 const noButtonTransition = { type: "tween", duration: 0 };
@@ -510,7 +510,7 @@ function App() {
                     }}
                     tabIndex={-1}
                     aria-disabled="true"
-                    className="pointer-events-none absolute left-0 top-0 z-20 inline-flex min-w-32 items-center justify-center gap-2 rounded-full border border-pink-100 bg-white px-7 py-4 text-base font-black text-rose-700 shadow-lg transition focus:outline-none focus:ring-4 focus:ring-fuchsia-200"
+                    className="absolute left-0 top-0 z-20 inline-flex min-w-32 items-center justify-center gap-2 rounded-full border border-pink-100 bg-white px-7 py-4 text-base font-black text-rose-700 shadow-lg transition focus:outline-none focus:ring-4 focus:ring-fuchsia-200"
                   >
                     <span>{noCopy}</span>
                     {noEscapes >= 8 && <Laugh className="size-4" />}
